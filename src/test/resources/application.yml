@@ -1,0 +1,26 @@
+server:
+  error:
+    include-message: always
+    include-stacktrace: always
+spring:
+  application:
+    name: vipassana
+    version: 1.0
+  data:
+    rest:
+      detection-strategy: annotated
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.xml
